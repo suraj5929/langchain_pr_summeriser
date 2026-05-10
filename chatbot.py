@@ -18,10 +18,11 @@ llm = ChatOllama(model="gemma3", temperature=0.7)
 chain = prompt | llm | StrOutputParser()
 
 history = []
+MAX_HISTORY = 6  # keep last 3 exchanges (6 messages: 3 human + 3 AI)
 
 def chat(question: str) -> str:
     response = chain.invoke({
-        "history": history,
+        "history": history[-MAX_HISTORY:],  # only send last 6 messages
         "question": question,
     })
     history.append(HumanMessage(content=question))
