@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+chat_history.json
+*.egg-info/
+.env
