@@ -59,3 +59,18 @@ Format as bullet points. Be direct and specific.
 
 def concerns_chain(llm):
     return concerns_prompt | llm | StrOutputParser()
+
+
+# Chain 4 — Architecture review
+archetech_prompt = ChatPromptTemplate.from_template("""
+You are a software architect reviewing a pull request diff.
+Check if any existing systems are breaking or not.
+
+Diff:
+{diff}
+
+Format as a numbered list. Max 8 items.
+""")
+
+def archetech_chain(llm):
+    return archetech_prompt | llm | StrOutputParser()
