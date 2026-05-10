@@ -1,0 +1,38 @@
+diff --git a/auth/login.py b/auth/login.py
+index a3f1c2d..b7e9f1a 100644
+--- a/auth/login.py
++++ b/auth/login.py
+@@ -1,20 +1,35 @@
+ import hashlib
++import bcrypt
++import jwt
++from datetime import datetime, timedelta
+ from db import get_user
+
+-def login(username, password):
+-    user = get_user(username)
+-    hashed = hashlib.md5(password.encode()).hexdigest()
+-    if user and user['password'] == hashed:
+-        return {"status": "ok", "user": username}
+-    return {"status": "fail"}
++SECRET_KEY = "super-secret-key"
++TOKEN_EXPIRY_HOURS = 24
++
++def login(username, password):
++    user = get_user(username)
++    if not user:
++        return {"status": "fail", "reason": "user not found"}
++
++    if bcrypt.checkpw(password.encode(), user['password'].encode()):
++        token = _generate_token(username)
++        return {"status": "ok", "token": token}
++
++    return {"status": "fail", "reason": "invalid password"}
++
++def _generate_token(username):
++    payload = {
++        "sub": username,
++        "exp": datetime.utcnow() + timedelta(hours=TOKEN_EXPIRY_HOURS),
++        "iat": datetime.utcnow()
++    }
++    return jwt.encode(payload, SECRET_KEY, algorithm="HS256")
