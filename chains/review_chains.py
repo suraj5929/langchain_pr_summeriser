@@ -40,3 +40,22 @@ Format as a numbered list. Max 8 items.
 
 def testing_chain(llm):
     return testing_prompt | llm | StrOutputParser()
+
+
+# Chain 3 — Concerns and red flags
+concerns_prompt = ChatPromptTemplate.from_template("""
+You are a security-conscious senior engineer. Review this diff for:
+- Security vulnerabilities
+- Performance issues
+- Breaking changes
+- Bad practices or code smells
+
+Diff:
+{diff}
+
+If no concerns, say "No major concerns found."
+Format as bullet points. Be direct and specific.
+""")
+
+def concerns_chain(llm):
+    return concerns_prompt | llm | StrOutputParser()
