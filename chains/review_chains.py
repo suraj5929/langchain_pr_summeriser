@@ -24,3 +24,19 @@ Be concise. Max 150 words.
 
 def summary_chain(llm):
     return summary_prompt | llm | StrOutputParser()
+
+
+# Chain 2 — What to test
+testing_prompt = ChatPromptTemplate.from_template("""
+You are a QA engineer. Given this PR diff, list what a reviewer MUST test
+before approving. Be specific — name actual scenarios, edge cases, and
+inputs to try. No generic advice.
+
+Diff:
+{diff}
+
+Format as a numbered list. Max 8 items.
+""")
+
+def testing_chain(llm):
+    return testing_prompt | llm | StrOutputParser()
