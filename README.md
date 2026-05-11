@@ -4,7 +4,7 @@ A hands-on LangChain learning repo built with local Ollama — zero API cost.
 
 Two projects built progressively, each introducing new LangChain concepts.
 
----
+-----
 
 ## Projects
 
